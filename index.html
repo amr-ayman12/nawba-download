@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحميل Nawba HR</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;align-content:center;justify-items:center;padding:2rem 1.2rem;background:#f3f5f4;color:#16211f;font:1.05rem/1.7 "Segoe UI",system-ui,Tahoma,sans-serif}
+main{width:min(34rem,100%)}h1{font-size:1.9rem;line-height:1.3;margin:0 0 .4rem}p{margin:.4rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0}
+a.b{flex:1 1 12rem;text-align:center;padding:.85rem 1rem;border-radius:.6rem;border:1px solid #0b6e5f;color:#0b6e5f;text-decoration:none;font-weight:600;background:#fff}
+a.b.main{background:#0b6e5f;color:#fff}a.b:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
+section{border-top:1px solid #d5dcda;padding-top:1rem}h2{font-size:1.1rem;margin:0}ol{margin:.4rem 0;padding-inline-start:1.3rem}bdi{font-weight:600}
+</style>
+<main>
+  <h1>تحميل Nawba HR</h1>
+  <p id="msg" role="status">اختر نسخة جهازك.</p>
+  <div class="row"><a class="b" id="win">نسخة Windows</a><a class="b" id="mac">نسخة Mac</a></div>
+  <section id="h-win"><h2>لو ظهر تحذير على Windows</h2><p>اضغط <bdi>More info</bdi> ثم <bdi>Run anyway</bdi>. يظهر التحذير لأن البرنامج غير موقّع رقميًا.</p></section>
+  <section id="h-mac"><h2>أول تشغيل على Mac</h2><ol><li>افتح الملف واسحب Nawba HR إلى <bdi>Applications</bdi>.</li><li>افتح البرنامج. لو منعه النظام، أغلق الرسالة.</li><li>افتح <bdi>System Settings</bdi> ثم <bdi>Privacy &amp; Security</bdi>، واضغط <bdi>Open Anyway</bdi>.</li></ol></section>
+</main>
+<script>
+  // Works out the release address from the page's own address: https://<owner>.github.io/<repository>/
+  const owner = location.hostname.split('.')[0], repo = location.pathname.split('/')[1], $ = (id) => document.getElementById(id);
+  const url = (f) => `https://github.com/${owner}/${repo}/releases/latest/download/${f}`;
+  $('win').href = url('Nawba-HR-Windows.exe'); $('mac').href = url('Nawba-HR-Mac.dmg');
+  const ua = navigator.userAgent, phone = /Android|iPhone|iPad|Mobile/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+  const os = phone ? '' : /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : '';
+  if (os) {
+    $(os).classList.add('main'); $(os === 'win' ? 'h-mac' : 'h-win').hidden = true;
+    $('msg').textContent = 'بدأ التحميل. لو لم يبدأ، اضغط الزر.';
+    setTimeout(() => { location.href = $(os).href; }, 600);
+  } else if (phone) $('msg').textContent = 'البرنامج يعمل على الكمبيوتر. افتح هذا الرابط من جهاز Windows أو Mac.';
+</script>
+</html>
